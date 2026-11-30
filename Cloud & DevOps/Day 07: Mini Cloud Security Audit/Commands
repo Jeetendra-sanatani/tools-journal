@@ -1,0 +1,30 @@
+==========================================
+CLOUD/DEVOPS DAY 07 — MINI CLOUD SECURITY AUDIT
+Commands Reference Sheet
+==========================================
+
+--- INVENTORY EVERYTHING CURRENTLY IN LOCALSTACK ---
+awslocal s3 ls
+awslocal iam list-users
+awslocal iam list-policies --scope Local
+awslocal lambda list-functions --query 'Functions[].FunctionName'
+
+--- CHECK 1: S3 BUCKETS WITH PUBLIC POLICIES ---
+awslocal s3api list-buckets --query 'Buckets[].Name' --output text
+awslocal s3api get-bucket-policy --bucket <bucket> 2>/dev/null | grep '"Principal": "\*"'
+
+--- CHECK 2: IAM POLICIES WITH WILDCARD ACTION/RESOURCE ---
+awslocal iam list-policies --scope Local --query 'Policies[].Arn' --output text
+awslocal iam get-policy --policy-arn <arn> --query 'Policy.DefaultVersionId' --output text
+awslocal iam get-policy-version --policy-arn <arn> --version-id <version> --query 'PolicyVersion.Document'
+
+--- RUN THE FULL AUDIT SCRIPT, SAVE A REPORT ---
+bash cloudaudit.sh | tee audit-report.txt
+
+--- FIX A FINDING ---
+awslocal s3api delete-bucket-policy --bucket <bucket>              # removes a public S3 policy
+awslocal iam detach-user-policy --user-name <user> --policy-arn <arn>   # removes an overly-broad IAM policy
+
+==========================================
+END OF CLOUD/DEVOPS DAY 07 COMMAND SHEET
+==========================================
