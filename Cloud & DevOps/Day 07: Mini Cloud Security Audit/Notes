@@ -1,0 +1,42 @@
+==========================================
+CLOUD/DEVOPS DAY 07 NOTES — Mini Cloud Security Audit
+Date: 30-12-2026
+==========================================
+
+WHAT I LEARNED TODAY:
+- Wrote my own read-only audit script (cloudaudit.sh), same spirit as sysaudit.sh/reconchain.sh
+- Check 1: scans every S3 bucket's policy for Principal: * (public access)
+- Check 2: scans every custom IAM policy for wildcard Action/Resource
+- A simple grep-based check is fast but can miss cleverly-structured wildcards
+- Finding a problem (the script) is not the same as fixing it (Part D) - same lesson as Pentesting Day 19
+- This kind of script is a STARTING point for an audit, not a replacement for a full review
+
+COMMANDS I PRACTICED:
+[ ] Wrote cloudaudit.sh in 3 stages (Check 1, Check 2, summary)
+[ ] bash cloudaudit.sh | tee audit-report.txt
+[ ] Fixed one real finding (deleted a bucket policy or detached an IAM policy)
+[ ] Re-ran the script to confirm the finding cleared
+
+paste your real output here :
+$ bash cloudaudit.sh
+> 
+
+
+MY OBSERVATIONS:
+- Resources found during inventory (buckets/users/policies/functions): 
+- Did Check 2 correctly flag Day03OverlyPermissivePolicy as WARN: 
+- Total WARN count on the full run, and which resources: 
+- What kind of wildcard this grep-based check would miss: 
+- Which finding I fixed in Part D: 
+- Did re-running confirm the fix: 
+- Would I trust this script unattended on a real AWS account - why/why not: 
+
+
+CONFIDENCE IN THIS TOPIC (1-5): ___
+
+MISTAKES / ERRORS YOU HIT TODAY:
+- 
+
+
+TOMORROW'S TOPIC: Cloud/DevOps Day 08 — 
+==========================================
