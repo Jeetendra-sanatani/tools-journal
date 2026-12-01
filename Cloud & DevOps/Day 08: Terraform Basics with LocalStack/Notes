@@ -1,0 +1,46 @@
+==========================================
+CLOUD/DEVOPS DAY 08 NOTES — Terraform Basics with LocalStack
+Date: 01-12-2026
+==========================================
+
+WHAT I LEARNED TODAY:
+- Terraform describes the DESIRED END STATE in a .tf file; it figures out the API calls itself
+- init downloads providers; plan previews changes; apply makes them; destroy removes them
+- The provider block's endpoints{} redirects AWS calls to LocalStack instead of real AWS
+- terraform.tfstate tracks what Terraform thinks exists - never hand-edit it
+- Always verify independently (awslocal) rather than just trusting Terraform's own output
+- plan shows "in-place update" vs "destroy and recreate" - a critical distinction on real data
+
+COMMANDS I PRACTICED:
+[ ] terraform init
+[ ] terraform plan
+[ ] terraform apply -auto-approve
+[ ] awslocal s3 ls / iam list-users (independent verification)
+[ ] edited main.tf, re-ran plan/apply to see a change
+[ ] terraform destroy -auto-approve
+
+paste your real output here :
+$ terraform apply -auto-approve
+> 
+
+$ awslocal s3 ls
+> 
+
+
+MY OBSERVATIONS:
+- Terraform version: 
+- What terraform init actually set up: 
+- Number of resources terraform plan said it would add: 
+- Did the bucket/user show up independently via awslocal: 
+- In-place update vs destroy-recreate for the tag change, and why that matters: 
+- Did destroy actually remove everything, confirmed independently: 
+
+
+CONFIDENCE IN THIS TOPIC (1-5): ___
+
+MISTAKES / ERRORS YOU HIT TODAY:
+- 
+
+
+TOMORROW'S TOPIC: Cloud/DevOps Day 09 — 
+==========================================
