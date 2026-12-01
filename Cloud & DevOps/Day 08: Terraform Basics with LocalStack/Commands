@@ -1,0 +1,43 @@
+==========================================
+CLOUD/DEVOPS DAY 08 — TERRAFORM BASICS WITH LOCALSTACK
+Commands Reference Sheet
+==========================================
+
+--- INSTALL / CHECK ---
+sudo apt install -y terraform
+terraform -version
+
+--- CORE WORKFLOW ---
+terraform init                 # downloads providers, sets up the working directory
+terraform plan                 # shows what WOULD change, without doing it
+terraform apply                # actually creates/changes resources (asks for confirmation)
+terraform apply -auto-approve  # skip the confirmation prompt
+terraform destroy              # removes everything Terraform created
+terraform destroy -auto-approve
+
+--- INSPECT STATE ---
+terraform show                 # current state, human-readable
+terraform state list           # list of resources Terraform is tracking
+cat terraform.tfstate          # the raw state file (JSON) - read-only, never hand-edit
+
+--- POINTING TERRAFORM'S AWS PROVIDER AT LOCALSTACK ---
+provider "aws" {
+  region = "us-east-1"
+  access_key = "test"
+  secret_key = "test"
+  skip_credentials_validation = true
+  skip_metadata_api_check     = true
+  skip_requesting_account_id  = true
+  endpoints {
+    s3  = "http://localhost:4566"
+    iam = "http://localhost:4566"
+  }
+}
+
+--- VERIFY INDEPENDENTLY (don't just trust terraform's own output) ---
+awslocal s3 ls
+awslocal iam list-users
+
+==========================================
+END OF CLOUD/DEVOPS DAY 08 COMMAND SHEET
+==========================================
