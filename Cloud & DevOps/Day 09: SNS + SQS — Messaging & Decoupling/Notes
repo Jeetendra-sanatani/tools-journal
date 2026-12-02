@@ -1,0 +1,42 @@
+==========================================
+CLOUD/DEVOPS DAY 09 NOTES — SNS + SQS Messaging
+Date: 02-12-2026
+==========================================
+
+WHAT I LEARNED TODAY:
+- SNS = publish/subscribe (one message, fanned out to many subscribers)
+- SQS = a durable queue (messages wait until a consumer explicitly reads + deletes them)
+- subscribe wires a queue to a topic but doesn't send anything by itself
+- publish succeeding doesn't prove delivery - only receive-message reading it back does
+- A received message isn't gone until delete-message is called (visibility timeout / at-least-once delivery)
+- This decoupling (publisher doesn't know who's listening) is the backbone of distributed AWS architectures
+
+COMMANDS I PRACTICED:
+[ ] awslocal sns create-topic / awslocal sqs create-queue
+[ ] awslocal sns subscribe --protocol sqs
+[ ] awslocal sns publish --message '...'
+[ ] awslocal sqs receive-message
+[ ] awslocal sqs delete-message (using the ReceiptHandle)
+[ ] awslocal sns delete-topic / awslocal sqs delete-queue
+
+paste your real output here :
+$ awslocal sqs receive-message --queue-url $QUEUE_URL --max-number-of-messages 1
+> 
+
+
+MY OBSERVATIONS:
+- Did restarting the container for sns/sqs wipe earlier days' resources: 
+- SNS topic vs SQS queue, in my own words: 
+- Was the message in receive-message wrapped in an "SNS envelope" or exactly as published: 
+- What receive-message returned after deleting the message: 
+- Why a message needs explicit deletion rather than disappearing automatically: 
+
+
+CONFIDENCE IN THIS TOPIC (1-5): ___
+
+MISTAKES / ERRORS YOU HIT TODAY:
+- 
+
+
+TOMORROW'S TOPIC: Cloud/DevOps Day 10 — 
+==========================================
