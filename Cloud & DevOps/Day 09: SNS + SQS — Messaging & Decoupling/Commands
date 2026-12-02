@@ -1,0 +1,38 @@
+==========================================
+CLOUD/DEVOPS DAY 09 — SNS + SQS MESSAGING
+Commands Reference Sheet
+==========================================
+
+--- SNS (PUBLISH/SUBSCRIBE) ---
+awslocal sns create-topic --name <name>
+awslocal sns list-topics
+awslocal sns subscribe --topic-arn <arn> --protocol sqs --notification-endpoint <queue-arn>
+awslocal sns list-subscriptions-by-topic --topic-arn <arn>
+awslocal sns publish --topic-arn <arn> --message '<json-or-text>'
+awslocal sns delete-topic --topic-arn <arn>
+
+--- SQS (QUEUE) ---
+awslocal sqs create-queue --queue-name <name>
+awslocal sqs list-queues
+awslocal sqs get-queue-attributes --queue-url <url> --attribute-names QueueArn
+awslocal sqs receive-message --queue-url <url> --max-number-of-messages 1
+awslocal sqs delete-message --queue-url <url> --receipt-handle <handle-from-receive>
+awslocal sqs delete-queue --queue-url <url>
+
+--- THE FULL PATTERN ---
+1. Create a topic (SNS) - the "broadcast point"
+2. Create a queue (SQS) - a durable inbox
+3. Subscribe the queue to the topic - wire them together
+4. Publish to the topic - SNS fans the message out to every subscriber
+5. Receive from the queue - pull the message out
+6. Delete the message - acknowledge it's been processed (prevents re-delivery)
+
+--- KEY CONCEPT: AT-LEAST-ONCE DELIVERY ---
+# receive-message does NOT remove the message - it becomes temporarily invisible
+# (the "visibility timeout"). If you don't delete-message before that timeout expires,
+# it becomes visible again and could be received a second time. This is why consumers
+# must explicitly delete a message only after finishing its processing.
+
+==========================================
+END OF CLOUD/DEVOPS DAY 09 COMMAND SHEET
+==========================================
