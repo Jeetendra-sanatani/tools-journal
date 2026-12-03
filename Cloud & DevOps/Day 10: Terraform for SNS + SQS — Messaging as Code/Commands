@@ -1,0 +1,31 @@
+==========================================
+CLOUD/DEVOPS DAY 10 — TERRAFORM FOR SNS + SQS
+Commands Reference Sheet
+==========================================
+
+--- CORE WORKFLOW (same as Day 08) ---
+terraform init
+terraform plan
+terraform apply -auto-approve
+terraform destroy -auto-approve
+
+--- READING OUTPUTS DEFINED IN main.tf ---
+terraform output                   # show all outputs
+terraform output -raw topic_arn    # one output, as plain text (no quotes) - usable in a variable
+
+--- TERRAFORM RESOURCE TYPES USED TODAY ---
+aws_sns_topic                  { name = "..." }
+aws_sqs_queue                  { name = "..." }
+aws_sns_topic_subscription     { topic_arn = ..., protocol = "sqs", endpoint = ... }
+# Terraform resolves references like aws_sns_topic.NAME.arn automatically - no manual
+# get-queue-attributes / ARN lookups needed, unlike the equivalent manual CLI sequence
+
+--- VERIFY INDEPENDENTLY (don't just trust terraform's own output) ---
+awslocal sns publish --topic-arn <arn> --message '...'
+awslocal sqs receive-message --queue-url <url>
+awslocal sns list-topics
+awslocal sqs list-queues
+
+==========================================
+END OF CLOUD/DEVOPS DAY 10 COMMAND SHEET
+==========================================
