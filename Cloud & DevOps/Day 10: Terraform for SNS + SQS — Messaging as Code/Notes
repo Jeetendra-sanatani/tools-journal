@@ -1,0 +1,44 @@
+==========================================
+CLOUD/DEVOPS DAY 10 NOTES — Terraform for SNS + SQS
+Date: 03-12-2026
+==========================================
+
+WHAT I LEARNED TODAY:
+- Rebuilt Day 09's manual SNS->SQS pipeline entirely as Terraform code
+- aws_sns_topic_subscription referencing .arn on other resources removes the manual
+  ARN-lookup step (get-queue-attributes) that the CLI approach needed
+- terraform output -raw lets a value defined in main.tf be used directly in later commands
+- Verified the pipeline for real: published via SNS, read the message back via SQS, independent of Terraform
+- destroy + independent awslocal checks confirm resources are actually gone, not just "reported" gone
+
+COMMANDS I PRACTICED:
+[ ] terraform init / plan / apply -auto-approve (topic + queue + subscription)
+[ ] terraform output -raw topic_arn / queue_url
+[ ] awslocal sns publish + awslocal sqs receive-message (independent verification)
+[ ] terraform destroy -auto-approve
+[ ] awslocal sns list-topics / sqs list-queues (confirm actually gone)
+
+paste your real output here :
+$ terraform apply -auto-approve
+> 
+
+$ awslocal sqs receive-message --queue-url $(terraform output -raw queue_url) --max-number-of-messages 1
+> 
+
+
+MY OBSERVATIONS:
+- Were sns/sqs still available from Day 09's container: 
+- Number of resources terraform apply created: 
+- Did the message arrive in the queue, verified independently: 
+- Did destroy actually remove the topic/queue, confirmed via awslocal: 
+- Real advantage of Terraform here vs Day 09's manual CLI sequence: 
+
+
+CONFIDENCE IN THIS TOPIC (1-5): ___
+
+MISTAKES / ERRORS YOU HIT TODAY:
+- 
+
+
+TOMORROW'S TOPIC: Cloud/DevOps Day 11 — 
+==========================================
