@@ -1,0 +1,42 @@
+==========================================
+CLOUD/DEVOPS DAY 11 NOTES — Properly Enabling Logs
+Date: 04-12-2026
+==========================================
+
+WHAT I LEARNED TODAY:
+- Restarting LocalStack with logs added to SERVICES finally made CloudWatch Logs CLI work
+- A full container restart wipes ALL in-memory state - everything has to be recreated
+- The log-reading workflow: describe-log-groups -> describe-log-streams -> get-log-events
+- Reading the actual print() output gives real content, not just "an invocation happened"
+  (which is all Day 06's docker-logs workaround could prove)
+- Worth closing real gaps from earlier days properly, not just leaving a workaround as final
+
+COMMANDS I PRACTICED:
+[ ] docker run ... -e SERVICES=...,logs ...
+[ ] Recreated Day 03-style role + a test Lambda function
+[ ] awslocal logs describe-log-groups (succeeded this time)
+[ ] awslocal logs describe-log-streams + get-log-events (read the real print() output)
+[ ] Retested Day 06's S3->Lambda trigger with logs now working
+
+paste your real output here :
+$ awslocal logs get-log-events --log-group-name /aws/lambda/Day11LogTestFunction --log-stream-name <stream>
+> 
+
+
+MY OBSERVATIONS:
+- Did logs show as available after the restart: 
+- What was gone after the restart, confirming my prediction: 
+- Did describe-log-groups succeed this time: 
+- Did I actually see my own print() line in the log output: 
+- What extra info this gives vs Day 06's docker-logs workaround: 
+- Was Day 06's trigger re-verifiable with real logs this time: 
+
+
+CONFIDENCE IN THIS TOPIC (1-5): ___
+
+MISTAKES / ERRORS YOU HIT TODAY:
+- 
+
+
+TOMORROW'S TOPIC: Cloud/DevOps Day 12 — 
+==========================================
