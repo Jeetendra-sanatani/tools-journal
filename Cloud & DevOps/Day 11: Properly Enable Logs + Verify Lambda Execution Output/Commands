@@ -1,0 +1,32 @@
+==========================================
+CLOUD/DEVOPS DAY 11 — ENABLING LOGS, CLOUDWATCH LOGS CLI
+Commands Reference Sheet
+==========================================
+
+--- RESTART WITH LOGS ENABLED (keep every earlier-days service too) ---
+docker rm -f localstack
+docker run -d --name localstack \
+  -p 4566:4566 -p 4510-4559:4510-4559 \
+  -e SERVICES=s3,iam,dynamodb,lambda,sns,sqs,logs \
+  localstack/localstack:3.4
+
+--- CLOUDWATCH LOGS (now actually usable) ---
+awslocal logs describe-log-groups
+awslocal logs describe-log-streams --log-group-name /aws/lambda/<function-name>
+awslocal logs get-log-events \
+  --log-group-name /aws/lambda/<function-name> \
+  --log-stream-name <stream-name-from-describe-log-streams>
+
+--- FULL LOG-READING WORKFLOW FOR ANY LAMBDA FUNCTION ---
+1. awslocal lambda invoke ...                                  # run the function
+2. awslocal logs describe-log-groups                            # confirm /aws/lambda/<name> exists
+3. awslocal logs describe-log-streams --log-group-name <group>  # get the stream name
+4. awslocal logs get-log-events --log-group-name <group> --log-stream-name <stream>  # read the actual output
+
+--- REMINDER: A FULL CONTAINER RESTART WIPES STATE ---
+# everything created in earlier days (buckets, functions, roles, topics, queues) is gone
+# unless you explicitly recreate it - this is expected, not a bug
+
+==========================================
+END OF CLOUD/DEVOPS DAY 11 COMMAND SHEET
+==========================================
