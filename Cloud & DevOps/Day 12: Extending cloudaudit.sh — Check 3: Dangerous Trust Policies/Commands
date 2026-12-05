@@ -1,0 +1,33 @@
+==========================================
+CLOUD/DEVOPS DAY 12 — AUDITING IAM ROLE TRUST POLICIES
+Commands Reference Sheet
+==========================================
+
+--- READ A ROLE'S TRUST POLICY ---
+awslocal iam get-role --role-name <name> --query 'Role.AssumeRolePolicyDocument'
+
+--- FIX A DANGEROUS TRUST POLICY ---
+awslocal iam update-assume-role-policy \
+  --role-name <name> \
+  --policy-document file://safe-trust-policy.json
+
+--- THE DANGEROUS PATTERN TO RECOGNIZE (role trust policy, not a permissions policy) ---
+"Principal": "*"             # ANY AWS account or entity can assume this role
+"Principal": {"AWS": "*"}    # same thing, written slightly differently
+# Compare to a scoped, safe version:
+"Principal": {"Service": "lambda.amazonaws.com"}        # only the Lambda service
+"Principal": {"AWS": "arn:aws:iam::123456789012:root"}  # only one specific, named AWS account
+
+--- RUN THE UPDATED AUDIT SCRIPT ---
+bash cloudaudit.sh | tee day12-audit-report.txt
+
+--- CHECK 3 LOGIC (added to cloudaudit.sh) ---
+for role in $(aws iam list-roles --query 'Roles[].RoleName' --output text); do
+  get the role's AssumeRolePolicyDocument
+  grep for "Principal": "*"
+  WARN if found, OK otherwise
+done
+
+==========================================
+END OF CLOUD/DEVOPS DAY 12 COMMAND SHEET
+==========================================
