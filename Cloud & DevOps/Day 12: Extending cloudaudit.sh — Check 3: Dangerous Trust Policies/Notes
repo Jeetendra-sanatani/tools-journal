@@ -1,0 +1,41 @@
+==========================================
+CLOUD/DEVOPS DAY 12 NOTES — Auditing IAM Role Trust Policies
+Date: 05-12-2026
+==========================================
+
+WHAT I LEARNED TODAY:
+- A role's Principal field (not its attached permissions policy) controls WHO can assume it
+- "Principal": "*" on a trust policy means literally anyone can assume the role - almost always a mistake
+- Added Check 3 to cloudaudit.sh, following the same pattern as Checks 1 (S3) and 2 (IAM policies)
+- update-assume-role-policy is how you fix a role's trust policy without recreating the role
+- The script's checks are all structurally similar (grep a dangerous JSON pattern) - easy to extend further
+
+COMMANDS I PRACTICED:
+[ ] Created a safe role (Service principal) and a dangerous one (Principal: *)
+[ ] Added Check 3 to cloudaudit.sh
+[ ] bash cloudaudit.sh | tee day12-audit-report.txt
+[ ] awslocal iam update-assume-role-policy (the fix)
+[ ] Re-ran the script to confirm the fix cleared the WARN
+
+paste your real output here :
+$ bash cloudaudit.sh
+> (Check 3 section)
+
+
+MY OBSERVATIONS:
+- Did Day07's cloudaudit.sh survive the Day11 restart as a file: 
+- Who can assume a role with Principal: * - ever legitimate on real AWS: 
+- Did Check 3 correctly flag Day12DangerousRole and clear Day12SafeRole: 
+- Did Checks 1 and 2 still run cleanly in the rebuilt environment: 
+- Did re-running after the fix show the role as OK: 
+- One more misconfiguration category the script still doesn't check: 
+
+
+CONFIDENCE IN THIS TOPIC (1-5): ___
+
+MISTAKES / ERRORS YOU HIT TODAY:
+- 
+
+
+TOMORROW'S TOPIC: Cloud/DevOps Day 13 — 
+==========================================
