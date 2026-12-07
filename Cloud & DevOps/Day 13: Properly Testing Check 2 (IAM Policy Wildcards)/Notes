@@ -1,0 +1,42 @@
+==========================================
+CLOUD/DEVOPS DAY 13 NOTES — Properly Testing Check 2
+Date: 07-12-2026
+==========================================
+
+WHAT I LEARNED TODAY:
+- Check 2 (IAM policy wildcards) had never actually run against real data until today
+- Recreated Day 03's exact dangerous pattern AND a safe policy, to test both directions
+- A detection check needs a true positive (correctly flags danger) AND a true negative
+  (correctly leaves a safe example alone) to actually be considered proven
+- cloudaudit.sh's three checks (S3 policies, IAM policy wildcards, role trust policies)
+  have now ALL been properly exercised against real dangerous + safe examples
+
+COMMANDS I PRACTICED:
+[ ] Recreated Day03-style overly-permissive policy + a safe policy
+[ ] bash cloudaudit.sh (Check 2 correctly distinguishing both)
+[ ] awslocal iam detach-user-policy + delete-policy (the fix)
+[ ] Re-ran cloudaudit.sh to confirm the WARN cleared
+
+paste your real output here :
+$ bash cloudaudit.sh | sed -n '/Check 2/,/Check 3\|Audit complete/p'
+> (before the fix)
+
+> (after the fix)
+
+
+MY OBSERVATIONS:
+- Which cloudaudit.sh version was found (Day07 or Day12's with Check 3): 
+- Was IAM policy state empty again, confirming Day07's finding: 
+- Did Check 2 correctly WARN on the dangerous policy and OK on the safe one: 
+- Did re-running after the fix show the WARN cleared: 
+- Is cloudaudit.sh "done" now that all 3 checks are properly tested, or what's still missing: 
+
+
+CONFIDENCE IN THIS TOPIC (1-5): ___
+
+MISTAKES / ERRORS YOU HIT TODAY:
+- 
+
+
+TOMORROW'S TOPIC: Cloud/DevOps Day 14 — 
+==========================================
