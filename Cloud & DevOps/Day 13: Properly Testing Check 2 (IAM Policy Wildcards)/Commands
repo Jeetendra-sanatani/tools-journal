@@ -1,0 +1,29 @@
+==========================================
+CLOUD/DEVOPS DAY 13 — PROPERLY TESTING CHECK 2
+Commands Reference Sheet
+==========================================
+
+--- RECREATE A DANGEROUS POLICY (same pattern as Day 03) ---
+awslocal iam create-policy --policy-name <name> --policy-document file://overly-permissive-policy.json
+awslocal iam create-user --user-name <user>
+POLICY_ARN=$(awslocal iam list-policies --scope Local \
+  --query "Policies[?PolicyName=='<name>'].Arn | [0]" --output text)
+awslocal iam attach-user-policy --user-name <user> --policy-arn "$POLICY_ARN"
+
+--- RUN JUST ONE SECTION OF A MULTI-CHECK SCRIPT'S OUTPUT ---
+bash cloudaudit.sh | sed -n '/Check 2/,/Check 3\|Audit complete/p'
+
+--- FIX AND CONFIRM ---
+awslocal iam detach-user-policy --user-name <user> --policy-arn <arn>
+awslocal iam delete-policy --policy-arn <arn>
+bash cloudaudit.sh   # re-run, confirm the WARN is gone
+
+--- THE PRINCIPLE: TEST BOTH SIDES OF A CHECK ---
+# A detection check isn't proven by one example alone:
+# - a dangerous example that gets correctly flagged (true positive)
+# - a safe example that does NOT get flagged (true negative, no false alarm)
+# Only having both gives real confidence the logic works correctly either way.
+
+==========================================
+END OF CLOUD/DEVOPS DAY 13 COMMAND SHEET
+==========================================
