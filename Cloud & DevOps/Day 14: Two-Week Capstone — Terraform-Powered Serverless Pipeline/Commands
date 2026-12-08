@@ -1,0 +1,31 @@
+==========================================
+CLOUD/DEVOPS DAY 14 — CAPSTONE: TERRAFORM SERVERLESS PIPELINE
+Commands Reference Sheet
+==========================================
+
+--- FULL WORKFLOW ---
+terraform init
+terraform plan
+terraform apply -auto-approve
+# ... use the pipeline, verify it ...
+bash cloudaudit.sh
+terraform destroy -auto-approve
+
+--- VERIFY THE PIPELINE INDEPENDENTLY ---
+aws --endpoint-url=http://localhost:4566 s3 cp <file> s3://$(terraform output -raw bucket_name)/
+docker logs localstack --since 1m | grep -i invocations
+
+--- TERRAFORM RESOURCES USED (ALL FROM EARLIER DAYS, NOW AS CODE) ---
+aws_iam_role                     # Day 03/12/13's role pattern
+aws_s3_bucket                    # Day 01/05/06
+aws_lambda_function              # Day 04/06/11
+aws_lambda_permission            # Day 06's add-permission, as code
+aws_s3_bucket_notification       # Day 06's put-bucket-notification-configuration, as code
+aws_sns_topic / aws_sqs_queue / aws_sns_topic_subscription   # Day 09/10
+
+--- RUN THE SELF-AUDIT AGAINST THE NEW PIPELINE ---
+bash cloudaudit.sh    # Day 07/12/13's script, pointed at today's resources
+
+==========================================
+END OF CLOUD/DEVOPS DAY 14 COMMAND SHEET
+==========================================
