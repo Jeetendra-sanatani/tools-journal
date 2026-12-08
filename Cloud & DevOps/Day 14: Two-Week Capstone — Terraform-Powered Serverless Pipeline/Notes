@@ -1,0 +1,47 @@
+==========================================
+CLOUD/DEVOPS DAY 14 NOTES — Two-Week Capstone
+Date: 08-12-2026
+==========================================
+
+WHAT I LEARNED TODAY:
+- Combined everything from Days 01-13 into one Terraform-built pipeline:
+  S3 -> Lambda (trigger) + SNS -> SQS (separate messaging piece), IAM role tying it together
+- depends_on matters when one resource's existence requires another to be ready first
+- One terraform apply replaced what would have been a dozen+ individual CLI commands across
+  several earlier days' worth of manual setup
+- cloudaudit.sh (built Day 07, extended Day 12/13) could point at a BRAND NEW set of resources
+  and still correctly audit them - proof the script generalizes, not just works on old test data
+- terraform destroy + independent awslocal checks confirm a clean teardown
+
+COMMANDS I PRACTICED:
+[ ] Full main.tf: IAM role + S3 bucket + Lambda + permission + notification + SNS + SQS + subscription
+[ ] terraform init / plan / apply -auto-approve
+[ ] Verified the S3->Lambda trigger via docker logs (Day 06's technique)
+[ ] bash cloudaudit.sh against the new pipeline
+[ ] terraform destroy -auto-approve + independent awslocal verification
+
+paste your real output here :
+$ terraform apply -auto-approve
+> 
+
+$ bash cloudaudit.sh
+> 
+
+
+MY OBSERVATIONS:
+- Number of resources terraform plan said it would create: 
+- Did the S3 upload trigger the Lambda function, confirmed via docker logs: 
+- Roughly how many manual CLI commands this replaced: 
+- Did cloudaudit.sh report the new pipeline as clean: 
+- Did destroy actually remove everything, confirmed independently: 
+- One thing I'd do differently if starting this 2-week phase over: 
+
+
+CONFIDENCE IN THIS TOPIC (1-5): ___
+
+MISTAKES / ERRORS YOU HIT TODAY:
+- 
+
+
+TOMORROW'S TOPIC: Cloud/DevOps Day 15 — 
+==========================================
