@@ -1,0 +1,37 @@
+==========================================
+CLOUD/DEVOPS DAY 15 — DOCKER FUNDAMENTALS
+Commands Reference Sheet
+==========================================
+
+--- BUILD AN IMAGE ---
+docker build -t <image-name> .          # builds from the Dockerfile in the current directory
+docker images                           # list all local images
+docker images | grep <name>
+
+--- RUN A CONTAINER ---
+docker run <image-name>                 # run, auto-removed name, exits when the process ends
+docker run --name <container-name> <image-name>   # run with a specific, reusable name
+docker run -d <image-name>              # run detached (background) - for long-running processes
+docker run -it <image-name> bash        # run interactively with a shell
+
+--- INSPECT ---
+docker ps                               # running containers only
+docker ps -a                            # ALL containers, including stopped/exited ones
+docker logs <container-name>            # see a container's stdout/stderr
+docker inspect <container-name>         # full JSON details
+
+--- CLEAN UP ---
+docker rm <container-name>              # remove a stopped container
+docker rm -f <container-name>           # force-remove even if running
+docker rmi <image-name>                 # remove an image (must remove containers using it first)
+docker system df                        # see disk space used by images/containers
+
+--- DOCKERFILE INSTRUCTIONS USED TODAY ---
+FROM <base-image>     # the starting point (an OS + runtime already set up)
+WORKDIR <path>        # sets the working directory inside the image for subsequent instructions
+COPY <src> <dest>     # copies files from your machine into the image
+CMD ["executable", "arg"]   # the default command run when a container starts
+
+==========================================
+END OF CLOUD/DEVOPS DAY 15 COMMAND SHEET
+==========================================
