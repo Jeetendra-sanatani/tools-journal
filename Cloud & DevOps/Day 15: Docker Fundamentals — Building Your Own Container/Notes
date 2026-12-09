@@ -1,0 +1,48 @@
+==========================================
+CLOUD/DEVOPS DAY 15 NOTES — Docker Fundamentals
+Date: 09-12-2026
+==========================================
+
+WHAT I LEARNED TODAY:
+- A Dockerfile describes how to BUILD an image; docker run creates a CONTAINER from that image
+- FROM/WORKDIR/COPY/CMD are the minimum instructions for a simple app image
+- A container exits as soon as its main process (CMD) finishes - that's why my one-shot
+  script's container stops immediately, while localstack's container (a long-running server)
+  keeps going
+- docker ps only shows RUNNING containers; docker ps -a shows everything, including exited ones
+- An image is a template/blueprint; a container is a running (or stopped) instance of that image -
+  the same image can produce many separate containers
+
+COMMANDS I PRACTICED:
+[ ] docker build -t day15-hello-app .
+[ ] docker run day15-hello-app
+[ ] docker run --name day15-persistent day15-hello-app
+[ ] docker ps -a + docker logs (checking a stopped container)
+[ ] docker rm + docker rmi (cleanup)
+
+paste your real output here :
+$ docker build -t day15-hello-app .
+> 
+
+$ docker run --name day15-persistent day15-hello-app
+$ docker logs day15-persistent
+> 
+
+
+MY OBSERVATIONS:
+- Docker version, other containers seen in docker ps -a: 
+- Image size after build: 
+- Did the container print the expected message and exit on its own: 
+- Status shown for the stopped container in docker ps -a: 
+- Why localstack's container stays running but mine doesn't: 
+- Image vs container, in my own words: 
+
+
+CONFIDENCE IN THIS TOPIC (1-5): ___
+
+MISTAKES / ERRORS YOU HIT TODAY:
+- 
+
+
+TOMORROW'S TOPIC: Cloud/DevOps Day 16 — 
+==========================================
