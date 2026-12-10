@@ -1,0 +1,35 @@
+==========================================
+CLOUD/DEVOPS DAY 16 — DOCKER COMPOSE BASICS
+Commands Reference Sheet
+==========================================
+
+--- CHECK / CORE WORKFLOW ---
+docker compose version
+docker compose up -d           # build (if needed) and start all services, in the background
+docker compose ps               # list this project's containers and their status
+docker compose logs <service> --tail <n>
+docker compose down             # stop AND remove all of this project's containers + network
+
+--- INSPECT THE NETWORK COMPOSE CREATES ---
+docker network ls
+docker network inspect <project>_default
+
+--- SERVICE-TO-SERVICE NAMING ---
+# Inside the 'web' container, the hostname "redis" resolves automatically to the
+# 'redis' service's container IP, because Compose puts every service in this file
+# on the same auto-created network, using the service name as the DNS hostname.
+
+--- docker-compose.yml ANATOMY ---
+services:
+  <service-name>:
+    build: .            # build from a local Dockerfile
+    image: <name>        # OR use a pre-built image directly (no build needed)
+    ports:
+      - "<host>:<container>"
+    depends_on:
+      - <other-service>  # starts this AFTER the other service's container starts
+                         # (does NOT wait for the other service to be "ready", just "started")
+
+==========================================
+END OF CLOUD/DEVOPS DAY 16 COMMAND SHEET
+==========================================
