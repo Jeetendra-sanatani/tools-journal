@@ -1,0 +1,48 @@
+==========================================
+CLOUD/DEVOPS DAY 16 NOTES — Docker Compose Basics
+Date: 10-12-2026
+==========================================
+
+WHAT I LEARNED TODAY:
+- docker-compose.yml describes multiple services (containers) and how they relate, in one file
+- Compose automatically creates a shared network; services reach each other by SERVICE NAME
+  (e.g. "redis"), not localhost or a manually-tracked IP
+- depends_on controls start ORDER only - it does not wait for the other service to be fully ready
+- docker compose up -d / docker compose down manage the whole multi-container group as one unit
+- This is the same tool already running rocketchat/mongodb/nats on this machine from earlier work
+
+COMMANDS I PRACTICED:
+[ ] docker compose version
+[ ] Wrote app.py (Flask + Redis) + Dockerfile + requirements.txt
+[ ] Wrote docker-compose.yml (web + redis services)
+[ ] docker compose up -d / docker compose ps
+[ ] curl http://localhost:5000/ (multiple times, checking the hit counter)
+[ ] docker compose logs <service> --tail N
+[ ] docker compose down (full teardown)
+
+paste your real output here :
+$ curl http://localhost:5000/
+> 
+
+$ docker compose down
+> 
+
+
+MY OBSERVATIONS:
+- Docker Compose version: 
+- Any existing containers on this machine started by compose: 
+- Why app.py connects to host "redis" and where that name resolves from: 
+- Did the hit counter increase across repeated curl calls: 
+- Network Compose created automatically, from docker network ls: 
+- Did compose down remove both containers with one command: 
+- Real advantage of docker-compose.yml vs two manual docker run commands: 
+
+
+CONFIDENCE IN THIS TOPIC (1-5): ___
+
+MISTAKES / ERRORS YOU HIT TODAY:
+- 
+
+
+TOMORROW'S TOPIC: Cloud/DevOps Day 17 — 
+==========================================
