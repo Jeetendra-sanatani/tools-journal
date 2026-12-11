@@ -1,0 +1,47 @@
+==========================================
+CLOUD/DEVOPS DAY 17 NOTES — GitHub Actions CI/CD
+Date: 11-12-2026
+==========================================
+
+WHAT I LEARNED TODAY:
+- A workflow file in .github/workflows/*.yml defines what GitHub Actions runs and when
+- on: push / on: pull_request control WHEN the workflow triggers
+- actions/checkout@v4 is needed because each job runs on a fresh GitHub-provided VM with
+  no code on it yet - checkout is what actually puts the repo's files there
+- Testing a build locally BEFORE pushing catches obvious mistakes faster than waiting for CI
+- A deliberately broken push showing a red X is a GOOD sign - it proves the pipeline
+  actually checks something, rather than always reporting success regardless
+
+COMMANDS I PRACTICED:
+[ ] Wrote .github/workflows/ci.yml (checkout, build, run, basic lint step)
+[ ] docker build + docker run locally, before pushing
+[ ] git init/add/commit/push
+[ ] Watched the workflow run (and pass) in the GitHub Actions tab
+[ ] Deliberately broke the build, pushed, watched it correctly fail
+[ ] Reverted the break, pushed again to leave things working
+
+paste your real output here :
+$ docker build -t day17-ci-app .
+> 
+
+(GitHub Actions run status, pass and fail)
+
+
+MY OBSERVATIONS:
+- Did Day 15's app.py/Dockerfile get reused successfully: 
+- When exactly does on:push vs on:pull_request trigger: 
+- Why checkout is a required explicit step: 
+- Workflow status and duration on the successful run: 
+- Which step took longest: 
+- Did the deliberate break correctly show as a failure: 
+- Why a correct failure is a good sign: 
+
+
+CONFIDENCE IN THIS TOPIC (1-5): ___
+
+MISTAKES / ERRORS YOU HIT TODAY:
+- 
+
+
+TOMORROW'S TOPIC: Cloud/DevOps Day 18 — 
+==========================================
