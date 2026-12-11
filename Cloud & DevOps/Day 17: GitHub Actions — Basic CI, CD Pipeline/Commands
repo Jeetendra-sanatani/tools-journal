@@ -1,0 +1,39 @@
+==========================================
+CLOUD/DEVOPS DAY 17 — GITHUB ACTIONS CI/CD
+Commands Reference Sheet
+==========================================
+
+--- WORKFLOW FILE LOCATION (fixed, GitHub-recognized path) ---
+.github/workflows/<any-name>.yml
+
+--- MINIMAL WORKFLOW STRUCTURE ---
+name: <workflow name>
+on:
+  push:
+    branches: [ main ]       # runs when code is pushed to main
+  pull_request:
+    branches: [ main ]       # runs when a PR targets main
+jobs:
+  <job-name>:
+    runs-on: ubuntu-latest    # the VM GitHub spins up to run this job
+    steps:
+      - uses: actions/checkout@v4   # pulls your repo's code onto that VM
+      - run: <any shell command>     # each step runs one command (or script block)
+
+--- LOCAL TESTING BEFORE PUSHING ---
+docker build -t <name> .
+docker run <name>
+
+--- GIT WORKFLOW ---
+git init
+git add .
+git commit -m "<message>"
+git remote add origin <repo-url>    # only needed once
+git push origin main
+
+--- WHERE TO WATCH IT RUN ---
+GitHub repo -> Actions tab -> click the latest workflow run
+
+==========================================
+END OF CLOUD/DEVOPS DAY 17 COMMAND SHEET
+==========================================
