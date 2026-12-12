@@ -1,0 +1,25 @@
+name: Day 17 CI Pipeline
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: docker build -t day17-ci-app .
+
+      - name: Run the container
+        run: docker run day17-ci-app
+
+      - name: Lint the Dockerfile (basic check)
+        run: |
+          test -f Dockerfile || (echo "No Dockerfile found!" && exit 1)
+          echo "Dockerfile present - basic check passed"
