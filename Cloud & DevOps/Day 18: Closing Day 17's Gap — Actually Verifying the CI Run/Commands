@@ -1,0 +1,33 @@
+==========================================
+CLOUD/DEVOPS DAY 18 — VERIFYING THE CI RUN FOR REAL
+Commands Reference Sheet
+==========================================
+
+--- COMMIT AND PUSH ---
+git add .
+git commit -m "<message>"
+git push origin main
+
+--- IF PUSH IS REJECTED (remote has commits you don't have locally) ---
+git pull --rebase origin main
+git push origin main
+
+--- WHERE TO ACTUALLY SEE THE RUN ---
+https://github.com/<your-username>/<repo>/actions
+# NOT a terminal command - this must be opened in a browser and screenshotted directly
+
+--- DELIBERATELY BREAK, THEN REVERT ---
+echo "THIS LINE WILL BREAK THE BUILD" >> Dockerfile
+git add Dockerfile && git commit -m "break it on purpose" && git push origin main
+# ... check Actions tab, confirm red X ...
+git revert HEAD --no-edit
+git push origin main
+# ... check Actions tab again, confirm back to green ...
+
+--- READING A FAILED RUN ---
+# On the Actions tab: click the failed run -> click the failed job -> click the red step
+# to expand its full log and see the actual error message
+
+==========================================
+END OF CLOUD/DEVOPS DAY 18 COMMAND SHEET
+==========================================
