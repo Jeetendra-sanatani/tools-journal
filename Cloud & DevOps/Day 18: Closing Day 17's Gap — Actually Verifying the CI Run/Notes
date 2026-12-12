@@ -1,0 +1,41 @@
+==========================================
+CLOUD/DEVOPS DAY 18 NOTES — Verifying the CI Run
+Date: 12-12-2026
+==========================================
+
+WHAT I LEARNED TODAY:
+- A correct workflow file + a successful local build is NOT the same as a proven CI pipeline
+- The only real proof is an actual screenshot of the GitHub Actions tab, not terminal output
+- A rejected push ("fetch first") needs git pull --rebase before pushing again
+- Deliberately breaking the build and seeing a correct red X is GOOD - it proves the pipeline
+  actually checks something, rather than always reporting success regardless of content
+- git revert HEAD --no-edit cleanly undoes the last commit while keeping full history
+
+COMMANDS I PRACTICED:
+[ ] git add/commit/push (for real, to the actual tools-journal repo)
+[ ] Opened the GitHub Actions tab in a browser, screenshotted the real run
+[ ] Deliberately broke the Dockerfile, pushed, confirmed a red X
+[ ] git revert HEAD --no-edit, pushed, confirmed back to green
+
+paste your real output here :
+$ git push origin main
+> 
+
+
+MY OBSERVATIONS:
+- Was the workflow file already committed from Day 17, or still pending: 
+- Did the push succeed cleanly or need a pull --rebase first: 
+- Actual status shown on the Actions tab (first real run): 
+- Which step failed on the deliberately-broken push, and what the error said: 
+- Did the revert bring it back to green: 
+- The one habit worth keeping from Days 17+18 together: 
+
+
+CONFIDENCE IN THIS TOPIC (1-5): ___
+
+MISTAKES / ERRORS YOU HIT TODAY:
+- 
+
+
+TOMORROW'S TOPIC: Cloud/DevOps Day 19 — 
+==========================================
