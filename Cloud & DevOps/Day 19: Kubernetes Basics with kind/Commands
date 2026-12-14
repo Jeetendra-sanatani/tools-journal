@@ -1,0 +1,37 @@
+==========================================
+CLOUD/DEVOPS DAY 19 — KUBERNETES BASICS WITH KIND
+Commands Reference Sheet
+==========================================
+
+--- CLUSTER LIFECYCLE ---
+kind create cluster --name <name>
+kubectl cluster-info --context kind-<name>
+kind delete cluster --name <name>
+
+--- LOADING A LOCAL IMAGE INTO THE CLUSTER ---
+docker build -t <image>:latest .
+kind load docker-image <image>:latest --name <cluster-name>
+
+--- DEPLOYMENTS ---
+kubectl apply -f deployment.yaml
+kubectl get deployments
+kubectl get pods -o wide
+kubectl delete -f deployment.yaml
+
+--- SELF-HEALING DEMO ---
+kubectl delete pod <pod-name>     # the Deployment's controller recreates it automatically
+
+--- LOGS ---
+kubectl logs <pod-name>
+kubectl logs -l app=<label-value> --tail=<n>
+
+--- CORE CONCEPTS ---
+Node        -> a machine (here, a Docker container standing in for one) that runs pods
+Pod         -> one or more containers, the smallest deployable unit in Kubernetes
+Deployment  -> describes the DESIRED state (which image, how many replicas) - Kubernetes
+               continuously works to match reality to that desired state
+imagePullPolicy: Never  -> use the image already loaded locally, don't try to pull from a registry
+
+==========================================
+END OF CLOUD/DEVOPS DAY 19 COMMAND SHEET
+==========================================
