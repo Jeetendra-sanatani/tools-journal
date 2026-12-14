@@ -1,0 +1,48 @@
+==========================================
+CLOUD/DEVOPS DAY 19 NOTES — Kubernetes Basics with kind
+Date: 14-12-2026
+==========================================
+
+WHAT I LEARNED TODAY:
+- kind runs a real Kubernetes cluster using Docker containers as "nodes" - no cloud, no VM
+- A locally-built image must be explicitly kind load'ed into the cluster; Kubernetes doesn't
+  automatically see images just sitting in local Docker
+- A Deployment describes DESIRED state (image + replica count); Kubernetes actively
+  maintains that state - deleting a pod gets it automatically recreated
+- This self-healing is the key difference from a plain docker run container, which
+  stays gone if removed
+- kubectl delete -f / kind delete cluster both clean up everything they manage in one command,
+  same spirit as docker compose down
+
+COMMANDS I PRACTICED:
+[ ] kind create cluster --name day19-cluster
+[ ] docker build + kind load docker-image
+[ ] kubectl apply -f deployment.yaml (3 replicas)
+[ ] kubectl delete pod <name> (watched it self-heal)
+[ ] kubectl logs
+[ ] kubectl delete -f deployment.yaml + kind delete cluster
+
+paste your real output here :
+$ kubectl get pods -o wide
+> (before deleting a pod)
+
+> (after deleting a pod, confirming self-heal)
+
+
+MY OBSERVATIONS:
+- Number of nodes and their status from kubectl get nodes: 
+- What docker ps revealed about how kind implements a "node": 
+- Why the image needed an explicit kind load step: 
+- Did the pod count return to 3 automatically after deleting one: 
+- What imagePullPolicy: Never actually does, and why it was needed: 
+- Did kind delete cluster also remove the underlying Docker container(s): 
+
+
+CONFIDENCE IN THIS TOPIC (1-5): ___
+
+MISTAKES / ERRORS YOU HIT TODAY:
+- 
+
+
+TOMORROW'S TOPIC: Cloud/DevOps Day 20 — 
+==========================================
