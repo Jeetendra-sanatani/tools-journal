@@ -1,0 +1,25 @@
+==========================================
+CLOUD/DEVOPS DAY 20 — DEVOPS TOOLCHAIN CAPSTONE
+Commands Reference Sheet
+==========================================
+
+--- FULL WORKFLOW, TOP TO BOTTOM ---
+docker build -t <image>:latest .                         # Day 15
+kind load docker-image <image>:latest --name <cluster>    # Day 19
+kubectl apply -f deployment.yaml                           # Day 19
+git add . && git commit -m "..." && git push origin main   # Day 17/18
+# -> then open the GitHub Actions tab in a browser and SCREENSHOT it (not optional)
+
+--- CLEANUP, EVERYTHING FROM TODAY ---
+kubectl delete -f deployment.yaml
+kind delete cluster --name <cluster-name>
+docker rmi <image>:latest
+
+--- VERIFY INDEPENDENTLY, DON'T TRUST ANY SINGLE TOOL'S OWN "SUCCESS" MESSAGE ---
+kubectl get pods
+docker images | grep <image-name>
+# (and the GitHub Actions tab itself, for the CI piece - a terminal can't confirm this)
+
+==========================================
+END OF CLOUD/DEVOPS DAY 20 COMMAND SHEET
+==========================================
