@@ -1,0 +1,44 @@
+==========================================
+CLOUD/DEVOPS DAY 20 NOTES — DevOps Toolchain Capstone
+Date: 15-12-2026
+==========================================
+
+WHAT I LEARNED TODAY:
+- Combined Days 15-19 into one real pipeline: Dockerfile -> kind-loaded image -> K8s Deployment
+  -> GitHub Actions workflow, all in one small project
+- A CI workflow's Kubernetes-manifest validation step uses --dry-run=client because CI runners
+  don't have access to a real cluster - it checks the YAML is well-formed, not that it actually deploys
+- Closing Day 17/18's gap for real this time: an actual GitHub Actions tab screenshot, not just
+  a local "it built successfully" message
+- Full teardown touches every tool from the week: kubectl delete, kind delete cluster, docker rmi
+
+COMMANDS I PRACTICED:
+[ ] Built app.py/Dockerfile/deployment.yaml/ci.yml together in one project
+[ ] docker build + kind load docker-image + kubectl apply (2 replicas)
+[ ] git push, then an ACTUAL screenshot of the GitHub Actions tab
+[ ] Full teardown: kubectl delete, kind delete cluster, docker rmi
+
+paste your real output here :
+$ kubectl get pods -l app=day20-capstone-app -o wide
+> 
+
+(GitHub Actions tab status)
+
+
+MY OBSERVATIONS:
+- Was Day 19's kind cluster still running or needed recreating: 
+- Why the CI manifest-validation step uses --dry-run=client: 
+- Did both replicas come up successfully: 
+- Actual status shown on the real GitHub Actions tab: 
+- Did the full teardown confirm everything gone independently: 
+- Which tool (Docker/Compose/K8s/GitHub Actions) I'm least confident about, and the smallest next step: 
+
+
+CONFIDENCE IN THIS TOPIC (1-5): ___
+
+MISTAKES / ERRORS YOU HIT TODAY:
+- 
+
+
+TOMORROW'S TOPIC: Cloud/DevOps Day 21 — 
+==========================================
