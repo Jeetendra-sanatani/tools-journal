@@ -14,12 +14,10 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Build Docker image
-        run: |
-          docker build -t day17-ci-app "./Cloud & DevOps/Day 17: GitHub Actions – Basic CI/CD Pipeline"
+        run: docker build -t day17-ci-app .
 
       - name: Run the container
         run: docker run day17-ci-app
 
       - name: Check Dockerfile
-        run: |
-          test -f "./Cloud & DevOps/Day 17: GitHub Actions – Basic CI/CD Pipeline/Dockerfile"
+        run: test -f Dockerfile
