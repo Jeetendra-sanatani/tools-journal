@@ -1,0 +1,12 @@
+# Nmap 7.99 scan initiated Mon Nov  9 13:45:38 2026 as: /usr/lib/nmap/nmap --privileged -sV -p- -oN 01-full-portscan.txt 192.168.80.136
+Nmap scan report for Devil.local (192.168.80.136)
+Host is up (0.000047s latency).
+Not shown: 65532 filtered tcp ports (no-response)
+PORT     STATE SERVICE VERSION
+22/tcp   open  ssh     OpenSSH 10.5p1 Debian 1 (protocol 2.0)
+80/tcp   open  http    Apache httpd 2.4.68 ((Debian))
+5355/tcp open  llmnr?
+Service Info: OS: Linux; CPE: cpe:/o:linux:linux_kernel
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+# Nmap done at Mon Nov  9 13:49:44 2026 -- 1 IP address (1 host up) scanned in 246.44 seconds

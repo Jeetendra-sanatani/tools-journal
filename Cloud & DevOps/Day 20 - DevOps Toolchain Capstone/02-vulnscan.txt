@@ -1,0 +1,22 @@
+Starting Nmap 7.99 ( https://nmap.org ) at 2026-11-09 13:56 +0530
+Nmap scan report for Devil.local (192.168.80.136)
+Host is up (0.000040s latency).
+Not shown: 998 filtered tcp ports (no-response)
+PORT   STATE SERVICE
+22/tcp open  ssh
+80/tcp open  http
+|_http-stored-xss: Couldn't find any stored XSS vulnerabilities.
+|_http-csrf: Couldn't find any CSRF vulnerabilities.
+|_http-dombased-xss: Couldn't find any DOM based XSS.
+| http-fileupload-exploiter: 
+|   
+|_    Couldn't find a file-type field.
+| http-enum: 
+|   /admin/: Possible admin folder
+|   /login.php: Possible admin folder
+|   /admin/index.html: Possible admin folder
+|   /backup/: Possible backup
+|   /server-status/: Potentially interesting folder
+|_  /uploads/: Potentially interesting folder
+
+Nmap done: 1 IP address (1 host up) scanned in 35.99 seconds

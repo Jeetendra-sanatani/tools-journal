@@ -1,0 +1,18 @@
+name: Day 20 Capstone CI
+on:
+  push:
+    branches: [ main ]
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build Docker image
+        run: docker build -t day20-capstone-app .
+      - name: Run the container
+        run: docker run day20-capstone-app
+      - name: Validate Kubernetes manifest (dry run)
+        run: |
+          curl -Lo kubectl "https://dl.k8s.io/release/v1.31.0/bin/linux/amd64/kubectl"
+          chmod +x kubectl
+          ./kubectl apply --dry-run=client -f deployment.yaml --validate=false
