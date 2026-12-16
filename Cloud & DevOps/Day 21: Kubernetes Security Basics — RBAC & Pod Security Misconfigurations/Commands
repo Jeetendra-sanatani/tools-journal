@@ -1,0 +1,43 @@
+==========================================
+CLOUD/DEVOPS DAY 21 — KUBERNETES SECURITY BASICS
+Commands Reference Sheet
+==========================================
+
+--- RBAC: CREATE AND INSPECT ---
+kubectl apply -f <role>.yaml
+kubectl get clusterrole <name> -o yaml
+kubectl get role <name> -n <namespace> -o yaml
+
+--- BIND A ROLE TO A SERVICE ACCOUNT ---
+kubectl create serviceaccount <name>
+kubectl create clusterrolebinding <binding-name> \
+  --clusterrole=<role-name> --serviceaccount=<namespace>:<serviceaccount-name>
+
+--- CHECK WHAT A SERVICE ACCOUNT CAN ACTUALLY DO ---
+kubectl auth can-i <verb> <resource> --as=system:serviceaccount:<namespace>:<name> --all-namespaces
+kubectl auth can-i '*' '*' --as=system:serviceaccount:<namespace>:<name> --all-namespaces
+
+--- THE DANGEROUS RBAC PATTERN TO RECOGNIZE ---
+apiGroups: ["*"]
+resources: ["*"]
+verbs: ["*"]
+# = every action, on every resource type, across every API group - the K8s equivalent
+#   of IAM's "Action": "*", "Resource": "*"
+
+--- POD SECURITY RED FLAGS ---
+securityContext:
+  runAsUser: 0          # running as root inside the container
+hostPath:
+  path: /                # mounting the HOST's filesystem into the pod
+allowPrivilegeEscalation: true (or unset)   # default allows escalation
+
+--- CLEANUP ---
+kubectl delete clusterrolebinding <name>
+kubectl delete clusterrole <name>
+kubectl delete role <name> -n <namespace>
+kubectl delete pod <name>
+kubectl delete serviceaccount <name>
+
+==========================================
+END OF CLOUD/DEVOPS DAY 21 COMMAND SHEET
+==========================================
