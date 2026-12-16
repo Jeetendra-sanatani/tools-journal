@@ -1,0 +1,47 @@
+==========================================
+CLOUD/DEVOPS DAY 21 NOTES — Kubernetes Security Basics
+Date: 16-12-2026
+==========================================
+
+WHAT I LEARNED TODAY:
+- RBAC's apiGroups/resources/verbs all set to "*" is the Kubernetes equivalent of
+  IAM's Action:*, Resource:* - total, unrestricted access
+- kubectl auth can-i is the real way to CONFIRM what a service account can actually do,
+  not just read the role's YAML and assume
+- hostPath volumes mounting "/" into a pod expose the real host filesystem - a container
+  escape risk, especially combined with runAsUser: 0 (root)
+- Fixing RBAC = removing/narrowing the binding and role; fixing a pod = removing the
+  hostPath mount and running as a non-root, non-privileged user
+
+COMMANDS I PRACTICED:
+[ ] Created a dangerous ClusterRole (*/*/*)  and a safe, scoped Role
+[ ] kubectl create serviceaccount + clusterrolebinding
+[ ] kubectl auth can-i '*' '*' (confirmed genuinely unrestricted access)
+[ ] Created a risky pod (root + hostPath mount), confirmed host filesystem access via kubectl exec
+[ ] Removed the dangerous binding/role and the risky pod; created safe replacements
+[ ] Re-ran kubectl auth can-i to confirm the fix
+
+paste your real output here :
+$ kubectl auth can-i '*' '*' --as=system:serviceaccount:default:day21-test-account --all-namespaces
+> (before the fix)
+
+> (after the fix)
+
+
+MY OBSERVATIONS:
+- Which cluster was used, existing or freshly created: 
+- What the dangerous ClusterRole actually grants, in my own words: 
+- Did kubectl auth can-i confirm genuinely unrestricted access: 
+- Did ls /host-root actually show the real host filesystem: 
+- What changed between risky-pod.yaml and safe-pod.yaml, listed fully: 
+- Did the fix correctly show "no" on the auth check afterward: 
+
+
+CONFIDENCE IN THIS TOPIC (1-5): ___
+
+MISTAKES / ERRORS YOU HIT TODAY:
+- 
+
+
+TOMORROW'S TOPIC: Cloud/DevOps Day 22 — 
+==========================================
