@@ -1,0 +1,44 @@
+==========================================
+CLOUD/DEVOPS DAY 22 NOTES — Mini Kubernetes Security Audit
+Date: 17-12-2026
+==========================================
+
+WHAT I LEARNED TODAY:
+- k8saudit.sh mirrors cloudaudit.sh's pattern exactly: list resources, loop, grep for a
+  dangerous pattern, WARN/OK, saved report, closing summary
+- Check 1: ClusterRoles with apiGroups/resources/verbs all "*" (full cluster access)
+- Check 2: pods combining a hostPath volume mount AND runAsUser: 0 (root)
+- Kubernetes ships legitimate built-in ClusterRoles (cluster-admin etc.) that also have
+  */*/* permissions by design - a real false-positive risk a mature check needs to handle
+- Tested against Day 21's real dangerous/safe examples this time, not left untested
+  like cloudaudit.sh's original Check 2 was on Day 07
+
+COMMANDS I PRACTICED:
+[ ] Wrote k8saudit.sh in stages (Check 1, Check 2, summary)
+[ ] bash k8saudit.sh | tee k8s-audit-report.txt
+[ ] Fixed both Day 21 findings (deleted the dangerous role/binding and the risky pod)
+[ ] Re-ran the script to confirm both findings cleared
+
+paste your real output here :
+$ bash k8saudit.sh
+> 
+
+
+MY OBSERVATIONS:
+- Did Day 21's test resources survive or need recreating: 
+- Did Check 1 correctly flag the dangerous role without false-flagging built-in roles: 
+- Did Check 2 correctly flag the risky pod and leave the safe one alone: 
+- Total WARN count on the full run: 
+- What's structurally different about auditing K8s vs AWS resources: 
+- Did both WARNs clear after the fix: 
+- What a combined AWS+K8s audit script would need to handle differently: 
+
+
+CONFIDENCE IN THIS TOPIC (1-5): ___
+
+MISTAKES / ERRORS YOU HIT TODAY:
+- 
+
+
+TOMORROW'S TOPIC: Cloud/DevOps Day 23 — 
+==========================================
