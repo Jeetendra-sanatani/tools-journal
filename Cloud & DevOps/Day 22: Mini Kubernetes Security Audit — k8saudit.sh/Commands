@@ -1,0 +1,30 @@
+==========================================
+CLOUD/DEVOPS DAY 22 — MINI KUBERNETES SECURITY AUDIT
+Commands Reference Sheet
+==========================================
+
+--- CHECK 1: CLUSTERROLES WITH FULL WILDCARD PERMISSIONS ---
+kubectl get clusterroles -o jsonpath='{.items[*].metadata.name}'
+kubectl get clusterrole <name> -o json | grep '"apiGroups"\|"resources"\|"verbs"'
+
+--- CHECK 2: PODS RUNNING AS ROOT WITH A HOSTPATH MOUNT ---
+kubectl get pods -A -o jsonpath='{range .items[*]}{.metadata.namespace}{" "}{.metadata.name}{"\n"}{end}'
+kubectl get pod <name> -n <namespace> -o json | grep '"hostPath"\|"runAsUser"'
+
+--- RUN THE FULL AUDIT, SAVE A REPORT ---
+bash k8saudit.sh | tee k8s-audit-report.txt
+
+--- FIX FINDINGS ---
+kubectl delete clusterrolebinding <binding-name>
+kubectl delete clusterrole <role-name>
+kubectl delete pod <pod-name>
+
+--- A NOTE ON FALSE POSITIVES ---
+# Kubernetes ships built-in ClusterRoles like cluster-admin that LEGITIMATELY have */*/*
+# permissions by design. A more mature check would need to explicitly allow-list known
+# built-in role names (cluster-admin, system:*) rather than flagging them as findings -
+# the same "Condition exemption" problem cloudaudit.sh hit with SNS's default policy (Day 10).
+
+==========================================
+END OF CLOUD/DEVOPS DAY 22 COMMAND SHEET
+==========================================
