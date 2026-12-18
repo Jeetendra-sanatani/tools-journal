@@ -1,0 +1,46 @@
+==========================================
+CLOUD/DEVOPS DAY 23 NOTES — Combined Security Audit Wrapper
+Date: 18-12-2026
+==========================================
+
+WHAT I LEARNED TODAY:
+- Fixed Day 22's known false-positive: k8saudit.sh's Check 1 now skips built-in role
+  names (cluster-admin, admin, edit, view, system:*) instead of flagging them
+- securityaudit.sh wraps cloudaudit.sh and k8saudit.sh as two sections of one report,
+  rather than rewriting either script's logic
+- Checking reachability (curl to LocalStack's health endpoint, kubectl cluster-info)
+  BEFORE calling a sub-script avoids a wall of confusing connection errors when that
+  environment isn't currently up
+- Graceful skipping matters more for a combined tool because it's meant to run in more
+  varied situations (not every environment is guaranteed to be up every time)
+
+COMMANDS I PRACTICED:
+[ ] Added a built-in-role allow-list to k8saudit.sh's Check 1
+[ ] Wrote securityaudit.sh wrapping both scripts with reachability checks
+[ ] bash securityaudit.sh with both environments up
+[ ] bash securityaudit.sh with Kubernetes down, confirmed a clean SKIP
+
+paste your real output here :
+$ bash securityaudit.sh
+> (both environments up)
+
+> (Kubernetes down)
+
+
+MY OBSERVATIONS:
+- Did both original scripts copy over successfully: 
+- Did the built-in-role fix correctly stop flagging cluster-admin: 
+- Did both sections report real findings when both environments were up: 
+- Total WARN count combined: 
+- Did the K8s section cleanly SKIP when no cluster was reachable: 
+- Why graceful skipping matters more for a combined script: 
+
+
+CONFIDENCE IN THIS TOPIC (1-5): ___
+
+MISTAKES / ERRORS YOU HIT TODAY:
+- 
+
+
+TOMORROW'S TOPIC: Cloud/DevOps Day 24 — 
+==========================================
