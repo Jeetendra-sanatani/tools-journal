@@ -1,0 +1,31 @@
+==========================================
+CLOUD/DEVOPS DAY 23 — COMBINED SECURITY AUDIT WRAPPER
+Commands Reference Sheet
+==========================================
+
+--- FINDING AND COPYING EXISTING SCRIPTS ---
+find ~/Desktop/kali -name "cloudaudit.sh" 2>/dev/null
+find ~/Desktop/kali -name "k8saudit.sh" 2>/dev/null
+
+--- SKIPPING KNOWN BUILT-IN K8S ROLES (false-positive fix) ---
+case "$role" in
+  cluster-admin|admin|edit|view|system:*)
+    echo "[SKIP] '$role' is a built-in role, not evaluated."
+    continue ;;
+esac
+
+--- CHECKING AN ENVIRONMENT IS REACHABLE BEFORE AUDITING IT ---
+curl -s http://localhost:4566/_localstack/health &>/dev/null   # LocalStack up?
+kubectl cluster-info &>/dev/null                                 # K8s cluster up?
+
+--- RUN THE COMBINED AUDIT ---
+bash securityaudit.sh | tee combined-audit-report.txt
+
+--- WHY THIS MATTERS ---
+# A wrapper script that blindly calls both sub-scripts will produce a wall of confusing
+# connection-refused errors if one environment isn't currently up. Checking reachability
+# first and SKIPPING that section cleanly is what makes a combined tool actually usable.
+
+==========================================
+END OF CLOUD/DEVOPS DAY 23 COMMAND SHEET
+==========================================
