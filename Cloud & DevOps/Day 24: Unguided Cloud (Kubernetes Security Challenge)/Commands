@@ -1,0 +1,30 @@
+==========================================
+CLOUD/DEVOPS DAY 24 — UNGUIDED CHALLENGE
+Reference Sheet (not a fixed script - pick what's relevant)
+==========================================
+
+--- RECON TOOLS ALREADY BUILT (DAYS 01-23) ---
+bash securityaudit.sh          # combined AWS + K8s audit, Day 23
+bash cloudaudit.sh              # AWS/LocalStack only, Day 07/12/13
+bash k8saudit.sh                 # Kubernetes only, Day 22
+
+--- AWS/LOCALSTACK RECON ---
+curl http://localhost:4566/_localstack/health
+awslocal s3 ls / iam list-users / iam list-roles / iam list-policies --scope Local
+awslocal lambda list-functions / sns list-topics / sqs list-queues
+
+--- KUBERNETES RECON ---
+kubectl get nodes
+kubectl get pods -A -o wide
+kubectl get clusterroles,roles -A
+kubectl get clusterrolebindings,rolebindings -A
+kubectl auth can-i --list --as=<some-serviceaccount>
+
+--- CHECKING SOMETHING THE SCRIPTS MIGHT MISS ---
+# A Principal: "*" with a mitigating Condition (Day 10's SNS finding)
+# A built-in K8s role vs a custom one with the same wildcard pattern (Day 22's finding)
+# Anything the scripts don't check for AT ALL yet (new resource types, new permission models)
+
+==========================================
+END OF CLOUD/DEVOPS DAY 24 REFERENCE SHEET
+==========================================
