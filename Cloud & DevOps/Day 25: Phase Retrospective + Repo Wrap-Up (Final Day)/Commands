@@ -1,0 +1,21 @@
+==========================================
+CLOUD/DEVOPS DAY 25 — PHASE RETROSPECTIVE
+Commands Reference Sheet
+==========================================
+
+--- FULL INVENTORY ---
+find ~/Desktop/kali -maxdepth 1 -type d -iname "day*" | sort
+ls "~/Desktop/github/tools-journal/Cloud & DevOps" | sort
+du -sh ~/Desktop/kali/day* 2>/dev/null | sort -hr | head -15
+
+--- CONFIRM ALL THREE AUDIT SCRIPTS EXIST SOMEWHERE SENSIBLE ---
+find ~/Desktop/kali -name "cloudaudit.sh" -o -name "k8saudit.sh" -o -name "securityaudit.sh"
+
+--- WRITE THE THREE RETROSPECTIVE FILES ---
+~/Desktop/kali/day25/self-grading.txt
+~/Desktop/kali/day25/next-steps.txt
+~/Desktop/kali/day25/repo-closure.txt
+
+==========================================
+END OF CLOUD/DEVOPS DAY 25 COMMAND SHEET
+==========================================
