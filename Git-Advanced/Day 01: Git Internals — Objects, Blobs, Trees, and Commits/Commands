@@ -1,0 +1,36 @@
+==========================================
+GIT ADVANCED DAY 01 — GIT INTERNALS
+Commands Reference Sheet
+==========================================
+
+--- THE FOUR GIT OBJECT TYPES ---
+blob    -> raw file content (no filename, no permissions - just the bytes)
+tree    -> a directory listing: mode + type + hash + filename, for each entry
+commit  -> a tree hash + parent commit hash(es) + author/committer + message
+tag     -> (not covered today) an annotated tag pointing at another object
+
+--- PLUMBING COMMANDS (low-level, used today) ---
+git hash-object -w --stdin          # create a blob from stdin, return its hash
+git hash-object -w <file>            # create a blob from a file, return its hash
+git cat-file -t <hash>                # print an object's TYPE
+git cat-file -p <hash>                # PRETTY-PRINT an object's content
+git update-index --add --cacheinfo 100644 <hash> <filename>   # stage a blob under a filename
+git write-tree                        # turn the current index into a tree object, return its hash
+git commit-tree <tree-hash>            # create a commit object pointing at a tree, return its hash
+git update-ref refs/heads/<branch> <commit-hash>   # point a branch ref directly at a commit
+git symbolic-ref HEAD refs/heads/<branch>           # make HEAD point at a branch (not detached)
+
+--- INSPECTING THE OBJECT STORE ---
+find .git/objects -type f            # list every object file on disk
+cat .git/HEAD                         # see what HEAD currently points to
+cat .git/refs/heads/main              # see what a branch ref currently points to
+
+--- THE KEY INSIGHT ---
+# A "commit" is just a text object with a tree hash + parent hash + metadata.
+# A "branch" is just a 41-byte text file containing one commit hash.
+# git commit, under the hood, does roughly: hash-object -> update-index -> write-tree ->
+# commit-tree -> update-ref, all in one command.
+
+==========================================
+END OF GIT ADVANCED DAY 01 COMMAND SHEET
+==========================================
