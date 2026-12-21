@@ -1,0 +1,44 @@
+==========================================
+GIT ADVANCED DAY 01 NOTES — Git Internals
+Date: 21-12-2026
+==========================================
+
+WHAT I LEARNED TODAY:
+- A blob is just raw file content - no filename or permissions attached
+- A tree is a directory listing: mode + type + hash + name per entry
+- A commit is a tree hash + parent hash(es) + author/committer + message
+- A branch is literally just a file containing one commit hash (refs/heads/<name>)
+- git commit is really hash-object + update-index + write-tree + commit-tree + update-ref,
+  bundled into one command
+- Objects are stored in .git/objects/<first-2-chars-of-hash>/<rest-of-hash>
+
+COMMANDS I PRACTICED:
+[ ] git hash-object -w --stdin / -w <file>
+[ ] git cat-file -t / -p
+[ ] git update-index --add --cacheinfo
+[ ] git write-tree
+[ ] git commit-tree
+[ ] git update-ref + git symbolic-ref HEAD
+[ ] A normal git commit on top, then compared its parent to the manual commit
+
+paste your real output here :
+$ git cat-file -p <commit-hash>
+> 
+
+
+MY OBSERVATIONS:
+- What .git contained right after git init, before any commit: 
+- Where the blob got stored under .git/objects, and why that folder name: 
+- What each line of the tree's content describes: 
+- What fields a commit object actually contains: 
+- Did git log show the manually-built commit once a branch pointed at it: 
+- What a "branch" actually is, in my own words: 
+- Did the normal commit's parent line point at the manual commit: 
+- Total object count vs what I'd expect: 
+
+
+CONFIDENCE IN THIS TOPIC (1-5): ___
+
+
+TOMORROW'S TOPIC: Git Advanced Day 02 — Interactive Rebase & History Rewriting
+==========================================
