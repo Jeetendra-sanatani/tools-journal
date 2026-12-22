@@ -1,0 +1,39 @@
+==========================================
+GIT ADVANCED DAY 02 — INTERACTIVE REBASE
+Commands Reference Sheet
+==========================================
+
+--- START AN INTERACTIVE REBASE ---
+git rebase -i HEAD~<N>          # rewrite the last N commits
+git rebase -i <commit-hash>      # rewrite everything after this commit
+
+--- TODO-LIST ACTIONS (in the editor that opens) ---
+pick    -> keep this commit as-is
+reword  -> keep the changes, but let you edit the commit MESSAGE
+edit    -> stop here so you can amend the commit's CONTENT, then continue
+squash  -> combine this commit's changes into the PREVIOUS one, merging messages
+fixup   -> like squash, but silently discard this commit's message
+drop    -> remove this commit entirely
+
+--- DURING A STOPPED REBASE ---
+git status                       # see what Git is waiting on
+git diff                         # see the actual conflict/change
+git add <file>                    # mark a conflict as resolved, or stage an edit
+git rebase --continue             # move on to the next step in the todo list
+git rebase --abort                # completely cancel, restore the branch to before the rebase started
+git rebase --skip                 # skip this commit entirely (rarely what you want)
+
+--- VERIFYING RESULTS AFTER A REBASE ---
+git log --oneline                 # see the new, rewritten history
+git log --format="%H" | wc -l      # count total commits
+git diff <old-branch-tip> <new-branch-tip>   # confirm final content is unchanged (if you kept a ref)
+
+--- THE KEY INSIGHT (connects to Day 01) ---
+# Rebase does NOT edit existing commits - it can't, they're immutable (Day 01).
+# It creates brand NEW commit objects (new hashes) with the same or modified content,
+# then moves the branch ref to point at the new chain. The old commits still exist in
+# .git/objects until garbage collected - recoverable via reflog (Day 04) if needed.
+
+==========================================
+END OF GIT ADVANCED DAY 02 COMMAND SHEET
+==========================================
