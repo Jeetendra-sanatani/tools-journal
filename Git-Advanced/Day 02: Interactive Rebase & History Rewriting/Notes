@@ -1,0 +1,46 @@
+==========================================
+GIT ADVANCED DAY 02 NOTES — Interactive Rebase
+Date: 22-12-2026
+==========================================
+
+WHAT I LEARNED TODAY:
+- Interactive rebase doesn't edit commits in place - it creates NEW commit objects with
+  new hashes, then moves the branch ref to point at the new chain (directly following
+  from Day 01's "objects are immutable" lesson)
+- squash combines a commit into the previous one and lets you write a new combined message
+- reword changes only the message of a commit - but since the message is part of what's
+  hashed, the commit's hash still changes even though the tree/content doesn't
+- edit stops the rebase at a specific commit so you can amend its actual content
+- git rebase --abort fully cancels and restores the branch to its pre-rebase state;
+  --continue moves forward after resolving whatever it stopped for
+
+COMMANDS I PRACTICED:
+[ ] Built a messy 4-commit history on purpose (typo fix, WIP commit, etc.)
+[ ] git rebase -i HEAD~4 with squash to combine them into 2 clean commits
+[ ] Confirmed file content unchanged, but commit hashes different after the rebase
+[ ] git rebase -i HEAD~2 with reword to change just a commit message
+[ ] git rebase -i with edit mode, stopping mid-rebase, then --continue
+
+paste your real output here :
+$ git log --oneline   (before)
+> 
+
+$ git log --oneline   (after rebase)
+> 
+
+
+MY OBSERVATIONS:
+- Did user.email actually get configured correctly this time: 
+- Which original commit messages looked like they shouldn't be permanent history: 
+- Commit count before vs after squashing: 
+- Did calc.py's final content match exactly, before vs after: 
+- Were the surviving commits' hashes the same or different after the rebase, and why: 
+- Did rewording change only the message, or the hash too, and why: 
+- Did edit mode stop where expected; what --abort vs --continue each do: 
+
+
+CONFIDENCE IN THIS TOPIC (1-5): ___
+
+
+TOMORROW'S TOPIC: Git Advanced Day 03 — Branching Strategies: Merge vs Rebase, Conflict Resolution
+==========================================
