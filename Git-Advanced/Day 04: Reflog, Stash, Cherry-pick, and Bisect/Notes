@@ -1,0 +1,47 @@
+==========================================
+GIT ADVANCED DAY 04 NOTES — Reflog, Stash, Cherry-pick, Bisect
+Date: __-__-2026
+==========================================
+
+WHAT I LEARNED TODAY:
+- git reflog tracks every place HEAD has pointed, letting you recover commits "lost" by
+  reset/rebase - directly because those commands never delete objects (Day 01's lesson)
+- git stash sets aside uncommitted changes and restores a clean working directory;
+  pop applies AND removes the stash entry, apply keeps it in the list
+- git cherry-pick replays one specific commit's changes onto a different branch, creating
+  a NEW commit (different hash) with the same change, same reasoning as rebase (Day 02)
+- git bisect does a binary search across a commit range to find exactly which commit
+  introduced a bug, needing roughly log2(N) steps for N commits
+- git bisect reset is required to return to your original branch after bisecting -
+  otherwise you're left in a detached HEAD state at whatever commit you last checked
+
+COMMANDS I PRACTICED:
+[ ] git reset --hard HEAD~2 (losing commits), then git reflog + git reset --hard to recover
+[ ] git stash / git stash list / git stash pop
+[ ] git checkout -b + git cherry-pick a single commit onto a new branch
+[ ] git bisect start/good/bad cycle to find a deliberately-introduced bug
+
+paste your real output here :
+$ git reflog
+> 
+
+$ git bisect (the final "first bad commit" output)
+> 
+
+
+MY OBSERVATIONS:
+- Were the "lost" commits actually deleted from .git/objects, or just unreferenced: 
+- How reflog knew where HEAD used to point: 
+- Was the stashed change really gone from the working directory, or set aside: 
+- Difference between stash pop and stash apply: 
+- Did hotfix-branch get feature B without feature C, confirmed via log.txt: 
+- Was the cherry-picked commit's hash the same as the original, and why/why not: 
+- How many bisect steps it took vs the expected binary-search count: 
+- What git bisect reset does and why it matters: 
+
+
+CONFIDENCE IN THIS TOPIC (1-5): ___
+
+
+TOMORROW'S TOPIC: Git Advanced Day 05 — Phase Retrospective + Mini Capstone
+==========================================
