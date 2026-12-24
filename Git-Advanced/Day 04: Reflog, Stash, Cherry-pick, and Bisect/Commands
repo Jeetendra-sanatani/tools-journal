@@ -1,0 +1,41 @@
+==========================================
+GIT ADVANCED DAY 04 — REFLOG, STASH, CHERRY-PICK, BISECT
+Commands Reference Sheet
+==========================================
+
+--- REFLOG: RECOVERING "LOST" COMMITS ---
+git reflog                       # history of where HEAD has pointed, even across resets/rebases
+git reset --hard <hash-from-reflog>   # move back to any point reflog remembers
+# Reflog entries expire eventually (default ~90 days for reachable, ~30 for unreachable) -
+# it's a safety net, not permanent storage.
+
+--- STASH: SETTING ASIDE UNCOMMITTED WORK ---
+git stash                         # save uncommitted changes, restore a clean working directory
+git stash list                     # see all stashed entries
+git stash pop                      # apply the most recent stash AND remove it from the list
+git stash apply                    # apply the most recent stash but KEEP it in the list
+git stash drop                     # remove a stash entry without applying it
+
+--- CHERRY-PICK: TAKING ONE COMMIT ONTO ANOTHER BRANCH ---
+git cherry-pick <commit-hash>      # replay just that one commit's changes onto the current branch
+git cherry-pick --continue          # after resolving a conflict during cherry-pick
+git cherry-pick --abort             # cancel entirely
+
+--- BISECT: BINARY-SEARCHING FOR A BAD COMMIT ---
+git bisect start
+git bisect bad [<commit>]            # mark a commit (default HEAD) as containing the bug
+git bisect good <commit>              # mark a commit known to NOT have the bug
+# Git checks out a midpoint commit; test it, then:
+git bisect good   # or
+git bisect bad
+# repeat until Git reports the exact first-bad commit, then:
+git bisect reset                       # return to your original branch/commit
+
+--- KEY INSIGHT CONNECTING TO EARLIER DAYS ---
+# reflog recovery works because of Day 01's lesson: reset/rebase never delete objects,
+# they only move refs. The "lost" commits are still in .git/objects, just unreferenced,
+# until git gc eventually cleans up anything reflog has also forgotten.
+
+==========================================
+END OF GIT ADVANCED DAY 04 COMMAND SHEET
+==========================================
