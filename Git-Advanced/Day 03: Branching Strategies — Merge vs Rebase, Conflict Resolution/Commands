@@ -1,0 +1,44 @@
+==========================================
+GIT ADVANCED DAY 03 — MERGE VS REBASE
+Commands Reference Sheet
+==========================================
+
+--- CREATE A DIVERGED HISTORY (for testing) ---
+git checkout -b <branch>
+# make commits on the new branch
+git checkout main
+# make DIFFERENT commits on main, touching the same lines
+
+--- MERGE (preserves both histories, adds a merge commit) ---
+git checkout main
+git merge <branch>
+# on conflict: edit the file, removing <<<<<<< / ======= / >>>>>>> markers
+git add <file>
+git commit             # completes the merge commit (2 parents)
+
+--- REBASE (replays your branch's commits on top of the new base, linear result) ---
+git checkout <branch>
+git rebase main
+# on conflict: edit the file, same markers
+git add <file>
+git rebase --continue   # moves to the next commit being replayed
+git rebase --abort       # cancels entirely, restores pre-rebase state
+
+--- VIEWING THE DIFFERENCE VISUALLY ---
+git log --oneline --all --graph   # merge shows a diamond/fork shape; rebase shows a straight line
+
+--- CONFLICT MARKERS, WHAT EACH SECTION MEANS ---
+<<<<<<< HEAD
+(content from the branch you're currently on / merging INTO)
+=======
+(content from the branch being merged / rebased IN)
+>>>>>>> <branch-name-or-commit>
+
+--- KEY DIFFERENCE TO REMEMBER ---
+# merge commit  -> has 2 (or more) parents, preserves the fact two branches diverged
+# rebase result -> every commit has exactly 1 parent, history looks like it was always linear
+#                  (but the commits are NEW objects with new hashes - Day 02's lesson)
+
+==========================================
+END OF GIT ADVANCED DAY 03 COMMAND SHEET
+==========================================
