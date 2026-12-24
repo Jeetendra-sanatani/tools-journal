@@ -1,0 +1,48 @@
+==========================================
+GIT ADVANCED DAY 03 NOTES — Merge vs Rebase
+Date: 23-12-2026
+==========================================
+
+WHAT I LEARNED TODAY:
+- The exact same diverged history was resolved two different ways: merge (keeps both
+  histories, adds a 2-parent merge commit) and rebase (replays commits linearly, 1 parent each)
+- A merge commit has 2+ parents - the only kind of commit object that does (Day 01's
+  "what a commit contains" lesson, extended)
+- Conflict RESOLUTION itself (editing markers, git add) feels nearly identical whether
+  triggered by merge or rebase - the difference is in the resulting history shape, not
+  the moment-to-moment conflict-fixing process
+- After resolving the SAME conflict via rebase first, the follow-up merge was a clean
+  fast-forward (no second conflict) - because the rebased branch tip already incorporated
+  main's changes
+
+COMMANDS I PRACTICED:
+[ ] Created a genuinely diverging history (same file, same line, different content, two branches)
+[ ] git merge with a real conflict, resolved and committed (2-parent merge commit)
+[ ] git reset --hard to recreate the identical starting point
+[ ] git rebase with the SAME conflict, resolved via rebase --continue
+[ ] A clean fast-forward merge afterward, no second conflict
+
+paste your real output here :
+$ git log --oneline --all --graph   (after merge)
+> 
+
+$ git log --oneline --all --graph   (after rebase + fast-forward)
+> 
+
+
+MY OBSERVATIONS:
+- Why the two branches were guaranteed to conflict: 
+- What the conflict markers actually looked like: 
+- How many parents the merge commit had, and why: 
+- Did conflict resolution feel different for merge vs rebase: 
+- Structural difference between the two final graphs: 
+- Why the second merge was a clean fast-forward: 
+- When I'd actually prefer merge vs rebase, in my own words: 
+
+
+CONFIDENCE IN THIS TOPIC (1-5): ___
+
+
+
+TOMORROW'S TOPIC: Git Advanced Day 04 — Reflog, Stash, Cherry-pick, Bisect
+==========================================
