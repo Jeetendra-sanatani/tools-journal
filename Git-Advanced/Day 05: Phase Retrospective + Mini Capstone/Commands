@@ -1,0 +1,22 @@
+==========================================
+GIT ADVANCED DAY 05 — RETROSPECTIVE + MINI CAPSTONE
+Commands Reference Sheet
+==========================================
+
+--- CAPSTONE: ALL FOUR DAYS' TOOLS IN ONE SESSION ---
+git rebase -i HEAD~<N>              # Day 02: squash/reword the messy commits
+git reflog                           # Day 04: recover anything lost along the way
+git reset --hard <hash-from-reflog>
+git checkout -b <branch>             # Day 03: diverge, then merge back
+git merge <branch>
+git log --oneline --all --graph      # the final, clean story
+
+--- FULL INVENTORY ---
+find ~/Desktop/kali -maxdepth 1 -type d -iname "day*" | sort
+ls "~/Desktop/github/tools-journal/Git Advanced" | sort
+git -C ~/Desktop/kali/tools-journal log --oneline -5
+git -C ~/Desktop/kali/tools-journal status
+
+==========================================
+END OF GIT ADVANCED DAY 05 COMMAND SHEET
+==========================================
