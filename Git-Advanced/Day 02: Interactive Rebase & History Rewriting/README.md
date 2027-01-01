@@ -104,7 +104,7 @@ $ git log --format="%H" | wc -l
 **The literal "oops typo" line is still there.** This is the real lesson: squashing combines commit HISTORY and messages — it does not retroactively edit what was actually written into the file. Since neither "fix typo" commit ever contained a real fix, there was nothing for the squash to "absorb" — the bug text is baked into the combined diff exactly as it always was.
 
 ![Squashed to 2 commits via rebase --root; oops typo confirmed still present](Screenshots/03-rebase-result.png)
-![The rebase --root command and its result](Screenshots/02-rebase-squashed.png)
+![The rebase --root command and its result](Screenshots/02-rebase-todo-and-messages.png)
 
 ### 🔍 Part C — Rewording, and watching both hashes change
 ```
