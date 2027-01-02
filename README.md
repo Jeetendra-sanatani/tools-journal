@@ -140,7 +140,7 @@ Each tool's folder contains:
 | 1. Networking | ✅ Completed | [Networking/](./Networking/) |
 | 2. Sysadmin | ✅ Completed | [Sysadmin/](./Sysadmin/) |
 | 3. Pentesting | ✅ Completed | [Pentesting/](./Pentesting/) |
-| 4. Cloud / DevOps | ✅ Completed | [Cloud & DevOps/](./Cloud & DevOps/) |
+| 4. Cloud / DevOps | ✅ Completed | [Cloud & DevOps/](./Cloud/) |
 | 5. Git Advanced | ✅ Completed | [Git-Advanced/](./Git-Advanced/) |
 
 ---
