@@ -74,7 +74,7 @@ $ git log --oneline
 ```
 All 6 messy commits became **one** clean commit — a more thorough squash than Day 02's own session managed.
 
-![All 6 messy commits squashed into one clean commit](Screenshots/02-capstone-squashed.png)
+![All 6 messy commits squashed into one clean commit](Screenshots/02-capstone-mid-cleanup.png)
 
 ### 🔍 Diverged, recovered, and merged back — all three days' techniques in one history
 ```
@@ -100,7 +100,7 @@ feature branch change
 ```
 This single graph tells the whole story: `945666e add recovery checkpoint` sitting directly on top of the squashed commit is strong, direct evidence that **Day 04's reflog-recovery technique was genuinely applied here too** — even though that specific recovery step wasn't separately screenshotted this time. From there, `master` and `feature-branch` diverged (`708b8c9` vs `0d596b9`), and were merged back with a real, confirmed **2-parent merge commit** (`3120ff8`) — Day 03's exact technique, reused correctly.
 
-![The final graph: squash, recovery, divergence, and a real merge commit, all in one history](Screenshots/03-capstone-final-merge.png)
+![The final graph: squash, recovery, divergence, and a real merge commit, all in one history](03-capstone-final-clean-history.png)
 
 ### 🔍 Full inventory — and a genuinely clean result this time
 ```
