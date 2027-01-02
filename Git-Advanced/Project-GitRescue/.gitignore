@@ -1,0 +1,2 @@
+# This project has no generated output of its own to ignore -
+# refs/rescue/* snapshots live inside .git itself, not as files in this folder.
