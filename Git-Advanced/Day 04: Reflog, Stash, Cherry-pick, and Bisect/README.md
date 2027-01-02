@@ -174,7 +174,7 @@ Already on 'master'
 ```
 **The bisect session never had a valid "good" commit set**, so the actual binary search never ran — `bisect reset` cleanly exited a search that had already stalled.
 
-![The same placeholder-text mistake, now blocking bisect's good-commit step](Screenshots/05-bisect-attempt.png)
+![The same placeholder-text mistake, now blocking bisect's good-commit step](Screenshots/05-bisect-found-it.png)
 
 ---
 
