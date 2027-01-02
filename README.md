@@ -54,7 +54,7 @@ pie showData
 | 🎯 Current phase | **Cloud / DevOps** |
 | 🗓️ Total days planned | **~80** |
 | 🧪 Practical focus | **80%** |
-| 🚦 Status | **In Progress** |
+| 🚦 Status | **Complete** |
 
 ---
 
@@ -72,7 +72,7 @@ flowchart LR
     style B fill:#2ea043,color:#fff
     style C fill:#2ea043,color:#fff
     style D fill:#2ea043,color:#fff
-    style E fill:#30363d,color:#8b949e
+    style E fill:#2ea043,color:#fff
 ```
 
 | Phase | Focus | Tools/Topics |
@@ -140,8 +140,8 @@ Each tool's folder contains:
 | 1. Networking | ✅ Completed | [Networking/](./Networking/) |
 | 2. Sysadmin | ✅ Completed | [Sysadmin/](./Sysadmin/) |
 | 3. Pentesting | ✅ Completed | [Pentesting/](./Pentesting/) |
-| 4. Cloud / DevOps | 🔵 In Progress | [Cloud / DevOps/](./Cloud/DevOps/) |
-| 5. Git Advanced | ⏳ Upcoming | — |
+| 4. Cloud / DevOps | ✅ Completed | [Cloud / DevOps/](./Cloud&DevOps/) |
+| 5. Git Advanced | ✅ Completed | [Git-Advanced/](./Git-Advanced/) |
 
 ---
 
