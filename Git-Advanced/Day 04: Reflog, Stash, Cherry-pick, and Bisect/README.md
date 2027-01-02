@@ -142,7 +142,7 @@ fatal: bad revision 'abc1234'
 ```
 `abc1234` is the Lab sheet's own literal example placeholder — typed directly into the shell instead of being replaced with a real commit hash from this session's own `git log`. **`hotfix-branch` was never actually created, and the cherry-pick exercise itself never ran.**
 
-![checkout blocked by an uncommitted change; cherry-pick failed on a literal placeholder hash](Screenshots/04-cherry-pick-attempt.png)
+![checkout blocked by an uncommitted change; cherry-pick failed on a literal placeholder hash](Screenshots/04-cherry-pick-result.png)
 
 ### 🔍 Part D — Bisect: the same kind of mistake, one step further in
 ```
