@@ -220,4 +220,4 @@ The exact same conflict, resolved two different ways, produced exactly the diffe
 
 ---
 
-⬅️ [Back to Git Advanced index](../README.md) | ➡️ Next up: **Git Advanced Day 04 — Reflog, Stash, Cherry-pick, Bisect**
+⬅️ [Back to Git Advanced index](../Git-Advanced) | ➡️ Next up: **Git Advanced Day 04 — Reflog, Stash, Cherry-pick, Bisect**
