@@ -231,4 +231,4 @@ A genuinely messy session ended up demonstrating every core concept more convinc
 
 ---
 
-⬅️ [Back to Git Advanced index](../README.md) | ➡️ Next up: **Git Advanced Day 03 — Branching Strategies: Merge vs Rebase, Conflict Resolution**
+⬅️ [Back to Git Advanced index](/Git-Advanced) | ➡️ Next up: **Git Advanced Day 03 — Branching Strategies: Merge vs Rebase, Conflict Resolution**
